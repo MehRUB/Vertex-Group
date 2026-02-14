@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vertex Group - Professional Roblox Development</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #0a0a0a;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #667eea;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(102, 126, 234, 0.1) 0%, transparent 50%);
+        }
+
+        /* Enhanced Logo Background */
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background-image: url('/mnt/user-data/uploads/1770640323985_image.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            opacity: 0.08;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: float 6s ease-in-out infinite;
+            filter: blur(2px);
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(-50%, -50%) translateY(0px);
+            }
+
+            50% {
+                transform: translate(-50%, -50%) translateY(-20px);
+            }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: #fff;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .hero .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #aaa;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: #fff;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .section-title p {
+            color: #aaa;
+            font-size: 1.1rem;
+        }
+
+        /* About Section */
+        #about {
+            background: #0f0f0f;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            color: #fff;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-text p {
+            color: #aaa;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        /* Discord Button */
+        .discord-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            background: #5865F2;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 10px 30px rgba(88, 101, 242, 0.3);
+            margin-top: 1.5rem;
+        }
+
+        .discord-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(88, 101, 242, 0.4);
+            background: #4752C4;
+        }
+
+        .discord-icon {
+            width: 24px;
+            height: 24px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 10px;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .stat-box h4 {
+            font-size: 2.5rem;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-box p {
+            color: #aaa;
+        }
+
+        /* Team Section */
+        #team {
+            background: #0a0a0a;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* Worker Card with Flip Animation */
+        .worker-card {
+            perspective: 1000px;
+            height: 400px;
+            cursor: pointer;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .worker-card:hover .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front,
+        .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .card-front {
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .card-front img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #667eea;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-front h3 {
+            color: #fff;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-front .role {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transform: rotateY(180deg);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .card-back h3 {
+            color: #fff;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .card-back p {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        .card-back .skills {
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+
+        .card-back .skill-tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            margin: 0.25rem;
+            font-size: 0.9rem;
+            color: #fff;
+        }
+
+        /* Portfolio Section */
+        #portfolio {
+            background: #0f0f0f;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .portfolio-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s, border-color 0.3s;
+            cursor: pointer;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-5px);
+            border-color: #667eea;
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .portfolio-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .portfolio-info h3 {
+            color: #fff;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .portfolio-info p {
+            color: #667eea;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* Services Section */
+        #services {
+            background: #0a0a0a;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: #667eea;
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            color: #fff;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: #aaa;
+            line-height: 1.8;
+        }
+
+        /* Contact Section */
+        #contact {
+            background: #0f0f0f;
+        }
+
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            color: #fff;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: #fff;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-button {
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .submit-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .contact-info {
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        .contact-info p {
+            color: #aaa;
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            color: #667eea;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #764ba2;
+        }
+
+        /* Footer */
+        footer {
+            background: #0a0a0a;
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        footer p {
+            color: #aaa;
+        }
+
+        /* Alert Messages */
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .alert.success {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            color: #22c55e;
+        }
+
+        .alert.error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero::after {
+                width: 400px;
+                height: 400px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            nav .container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo" style="user-select: none;">VERTEX GROUP</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#team">Team</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Professional <span class="gradient-text">Roblox Development</span></h1>
+            <p>Creating exceptional gaming experiences with cutting-edge development and design</p>
+            <a href="#contact" class="cta-button">Start Your Project</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Vertex Group</h2>
+                <p>Your trusted partner in Roblox game development</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Who We Are</h3>
+                    <p>Vertex Group is a premier Roblox development company specializing in creating high-quality games
+                        and custom commissions. Our team of experienced developers, designers, and builders work
+                        together to bring your vision to life.</p>
+                    <p>We combine technical expertise with creative innovation to deliver projects that exceed
+                        expectations. From small commissions to full-scale game development, we handle every aspect of
+                        the development process with professionalism and precision.</p>
+                    <p>Our commitment to quality, communication, and client satisfaction sets us apart in the Roblox
+                        development community.</p>
+                    <a href="https://discord.gg/UPYfJtEHpk" target="_blank" class="discord-button">
+                        <svg class="discord-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515a.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0a12.64 12.64 0 0 0-.617-1.25a.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057a19.9 19.9 0 0 0 5.993 3.03a.078.078 0 0 0 .084-.028a14.09 14.09 0 0 0 1.226-1.994a.076.076 0 0 0-.041-.106a13.107 13.107 0 0 1-1.872-.892a.077.077 0 0 1-.008-.128a10.2 10.2 0 0 0 .372-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127a12.299 12.299 0 0 1-1.873.892a.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028a19.839 19.839 0 0 0 6.002-3.03a.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419c0-1.333.956-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.42c0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419c0-1.333.955-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.42c0 1.333-.946 2.418-2.157 2.418z" />
+                        </svg>
+                        Join Our Discord
+                    </a>
+                </div>
+                <div class="stats">
+                    <div class="stat-box">
+                        <h4>50+</h4>
+                        <p>Projects Completed</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4>100%</h4>
+                        <p>Client Satisfaction</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4>24/7</h4>
+                        <p>Support Available</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Team</h2>
+                <p>Meet the talented developers behind Vertex Group</p>
+            </div>
+            <div class="team-grid" id="teamGrid">
+                <!-- Worker cards will be dynamically added here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio">
+        <div class="container">
+            <div class="section-title">
+                <h2>Portfolio</h2>
+                <p>Showcasing our best work and completed projects</p>
+            </div>
+            <div class="portfolio-grid" id="portfolioGrid">
+                <!-- Portfolio items will be dynamically added here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+                <p>Comprehensive Roblox development solutions tailored to your needs</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🎮</div>
+                    <h3>Game Development</h3>
+                    <p>Full-scale game creation from concept to launch. We handle scripting, building, UI design, and
+                        optimization to create engaging experiences.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">⚡</div>
+                    <h3>Scripting Services</h3>
+                    <p>Expert Lua scripting for gameplay mechanics, systems, and features. Clean, optimized code that
+                        scales with your project.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎨</div>
+                    <h3>UI/UX Design</h3>
+                    <p>Beautiful, intuitive user interfaces that enhance player experience. Modern designs that align
+                        with your game's aesthetic.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🏗️</div>
+                    <h3>Building & Modeling</h3>
+                    <p>Professional 3D building and modeling services. From environments to assets, we create
+                        high-quality builds that bring worlds to life.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔧</div>
+                    <h3>Custom Commissions</h3>
+                    <p>Tailored solutions for specific needs. Whether it's a single feature or a complex system, we
+                        deliver exactly what you need.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🚀</div>
+                    <h3>Optimization</h3>
+                    <p>Performance optimization and bug fixing. We ensure your game runs smoothly across all devices and
+                        player counts.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Get In Touch</h2>
+                <p>Ready to start your project? Let's make it happen</p>
+            </div>
+            <div class="contact-content">
+                <div id="alertContainer"></div>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Your Name *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="discord">Discord Username</label>
+                        <input type="text" id="discord" name="discord" placeholder="username#0000">
+                    </div>
+                    <div class="form-group">
+                        <label for="project">Project Details *</label>
+                        <textarea id="project" name="project" required
+                            placeholder="Tell us about your project..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-button" id="submitBtn">Submit Request</button>
+                </form>
+                <div class="contact-info">
+                    <p>Join our Discord community for faster communication</p>
+                    <p style="color: #667eea; font-weight: 600;">spolightstudio67@gmail.com</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Vertex Group. All rights reserved. | Professional Roblox Development Services</p>
+        </div>
+    </footer>
+
+    <script>
+        // Worker Cards Data - EASY TO EDIT
+        const teamMembers = [
+            {
+                name: "MR. ARUSH",
+                role: "Owner",
+                image: "https://cdn.discordapp.com/avatars/1402281169680334883/37b2d0b0ab109c371679eb749912bce2.webp?size=2048",
+                description: "Founder and organizer of the Roblox commissions community, focused on connecting creators and clients while maintaining a structured and trustworthy workspace.",
+                skills: ["Leader"]
+            },
+            {
+                name: "MehRUB",
+                role: "Co-owner/Scripter",
+                image: "https://cdn.discordapp.com/avatars/884680376675602432/b28b149ae97c4af290128b2a2053a113.png?size=512",
+                description: "Lua Developer with 2+ years of experience in designing scalable systems and optimized game logic. Proven track record of delivering clean, modular code and performance-tuned scripts. Focused on building robust architectures that enhance user engagement and system stability.",
+                skills: ["Lua"]
+            },
+            {
+                name: "Meryx",
+                role: "Animator",
+                image: "https://cdn.discordapp.com/avatars/1443033242230984855/5c391d09851c3adfd699d591397f7379.png?size=512",
+                description: "I'm meryx I'm an animator I'm bad at everything but animating",
+                skills: ["Animating"]
+            }
+        ];
+
+        // Portfolio Items Data - EASY TO EDIT (just like team members!)
+        const portfolioItems = [
+            {
+                title: "RNG Game Part.1",
+                owner: "MehRUB",
+                image: "https://media.discordapp.net/attachments/1470763293089202207/1470763478124986592/image.png?ex=698c7aba&is=698b293a&hm=204dd39a4ce58837733b0a11864b2a48bc2fa9fd00da504cc3771b4ff8b6eb14&=&format=webp&quality=lossless&width=917&height=816"
+            },
+            {
+                title: "RNG Game Part.2",
+                owner: "MehRUB",
+                image: "https://media.discordapp.net/attachments/1470763293089202207/1470763512430202992/image.png?ex=698c7ac2&is=698b2942&hm=e05116e9b78a3cd35dd7cb96784fd11ec7f8cd68764ab99a0bb0790a79a2d257&=&format=webp&quality=lossless&width=488&height=816"
+            },
+            {
+                title: "A War Tank",
+                owner: "Gojo_Saturo123",
+                image: "https://media.discordapp.net/attachments/1470763293089202207/1470767229137059840/gojo-saturo-panzer1.png?ex=698c7e38&is=698b2cb8&hm=63b6a237f905341f93eb09223de6d77ebb35692405c9dc415ec144f35f2b286b&=&format=webp&quality=lossless&width=1252&height=704"
+            },
+            {
+                title: "The Blue Beetle-Truck",
+                owner: "Gojo_Saturo123",
+                image: "https://media.discordapp.net/attachments/1470763293089202207/1470767285084880937/gojo-saturo-truck.png?ex=698c7e46&is=698b2cc6&hm=0c934538b3e55e171a7cb49fb12baa774fd4d1dc4ae08e1ea08b67a851b689ae&=&format=webp&quality=lossless&width=1252&height=704"
+            },
+            {
+                title: "Futuristic Gun",
+                owner: "Gojo_Saturo123",
+                image: "https://media.discordapp.net/attachments/1470763293089202207/1470767331386065194/gojo-saturo-scifi-snip.png?ex=698c7e51&is=698b2cd1&hm=07f8c79ee9d68543a7eab350da0bcbab0d290cf994a79a648234990db16c6e9d&=&format=webp&quality=lossless&width=1252&height=704"
+            },
+            {
+                title: "Medival Helmet",
+                owner: "Gojo_Saturo123",
+                image: "https://media.discordapp.net/attachments/1470763293089202207/1470767379981275222/gojo-saturo-vik-1.png?ex=698c7e5c&is=698b2cdc&hm=2126c3d2525e1cbb22a5a243b88c8ead294d0b3e469927d8281be9f1f53d5be8&=&format=webp&quality=lossless&width=1063&height=795"
+            }
+        ];
+
+        // Function to create worker cards
+        function createWorkerCards() {
+            const teamGrid = document.getElementById('teamGrid');
+
+            teamMembers.forEach(member => {
+                const cardHTML = `
+                    <div class="worker-card">
+                        <div class="card-inner">
+                            <div class="card-front">
+                                <img src="${member.image}" alt="${member.name}">
+                                <h3>${member.name}</h3>
+                                <p class="role">${member.role}</p>
+                            </div>
+                            <div class="card-back">
+                                <h3>${member.name}</h3>
+                                <p>${member.description}</p>
+                                <div class="skills">
+                                    ${member.skills.map(skill => `<span class="skill-tag">${skill}</span>`).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                teamGrid.innerHTML += cardHTML;
+            });
+        }
+
+        // Function to create portfolio items
+        function createPortfolioItems() {
+            const portfolioGrid = document.getElementById('portfolioGrid');
+
+            portfolioItems.forEach(item => {
+                const itemHTML = `
+                    <div class="portfolio-item">
+                        <img src="${item.image}" alt="${item.title}">
+                        <div class="portfolio-info">
+                            <h3>${item.title}</h3>
+                            <p>Created by ${item.owner}</p>
+                        </div>
+                    </div>
+                `;
+                portfolioGrid.innerHTML += itemHTML;
+            });
+        }
+
+        // Initialize worker cards and portfolio items on page load
+        createWorkerCards();
+        createPortfolioItems();
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission handler
+        const form = document.getElementById('contactForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const alertContainer = document.getElementById('alertContainer');
+
+        function showAlert(message, type) {
+            alertContainer.innerHTML = `<div class="alert ${type}">${message}</div>`;
+            const alert = alertContainer.querySelector('.alert');
+            alert.style.display = 'block';
+            setTimeout(() => {
+                alert.style.display = 'none';
+            }, 5000);
+        }
+
+        form.addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                discord: document.getElementById('discord').value || 'Not provided',
+                project: document.getElementById('project').value
+            };
+
+            try {
+                const webhookURL = 'https://discord.com/api/webhooks/1470389523539038449/extRBT1856ogK89NRq05RsYID0HFh72RP3clbbJMbBrqum8T7J1z6iu-1PAbHtvOHJJq';
+
+                const discordMessage = {
+                    embeds: [{
+                        title: "🎮 New Commission Request",
+                        color: 6697194,
+                        fields: [
+                            {
+                                name: "👤 Name",
+                                value: formData.name,
+                                inline: true
+                            },
+                            {
+                                name: "📧 Email",
+                                value: formData.email,
+                                inline: true
+                            },
+                            {
+                                name: "💬 Discord",
+                                value: formData.discord,
+                                inline: false
+                            },
+                            {
+                                name: "📋 Project Details",
+                                value: formData.project.substring(0, 1024),
+                                inline: false
+                            }
+                        ],
+                        timestamp: new Date().toISOString(),
+                        footer: {
+                            text: "Vertex Group Commission System"
+                        }
+                    }]
+                };
+
+                const discordResponse = await fetch(webhookURL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(discordMessage)
+                });
+
+                if (!discordResponse.ok) {
+                    throw new Error('Discord webhook failed');
+                }
+
+                const emailData = new FormData();
+                emailData.append('name', formData.name);
+                emailData.append('email', formData.email);
+                emailData.append('discord', formData.discord);
+                emailData.append('project', formData.project);
+                emailData.append('_subject', `New Commission Request from ${formData.name}`);
+                emailData.append('_captcha', 'false');
+                emailData.append('_template', 'table');
+
+                await fetch('https://formsubmit.co/spolightstudio67@gmail.com', {
+                    method: 'POST',
+                    body: emailData
+                });
+
+                showAlert('✅ Thank you! Your request has been submitted successfully. We\'ll get back to you soon!', 'success');
+                form.reset();
+
+            } catch (error) {
+                console.error('Submission error:', error);
+                showAlert('❌ There was an issue submitting your request. Please contact us directly at spolightstudio67@gmail.com', 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Submit Request';
+            }
+        });
+    </script>
+</body>
+</html>
